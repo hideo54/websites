@@ -1,0 +1,176 @@
+{
+    "party-approval": [
+        {
+            "method": "onsite",
+            "rate": {
+                "ishin": 2.5,
+                "jimin": 19.3,
+                "kokumin-minshu": 5.2,
+                "komei": 0.5,
+                "kyoiku": 0.3,
+                "kyosan": 1.2,
+                "none": 47.0,
+                "not-sure": 18.0,
+                "others": 1.0,
+                "reiwa": 1.0,
+                "rikken-minshu": 3.5,
+                "sansei": 0.3,
+                "shakai-minshu": 0.2
+            },
+            "responses": 2796,
+            "subjects": null,
+            "year": 2024
+        },
+        {
+            "method": "onsite",
+            "rate": {
+                "ishin": 3.3,
+                "jimin": 23.7,
+                "kokumin-minshu": 6.6,
+                "komei": 0.6,
+                "kyosan": 1.5,
+                "nhk": 1.2,
+                "none": 42.5,
+                "not-sure": 14.0,
+                "others": 0.6,
+                "reiwa": 0.8,
+                "rikken-minshu": 4.2,
+                "sansei": 0.6,
+                "shakai-minshu": 0.6
+            },
+            "responses": 2820,
+            "subjects": null,
+            "year": 2023
+        },
+        {
+            "method": "online",
+            "rate": {
+                "ishin": 3.2,
+                "jimin": 24.9,
+                "kokumin-minshu": 6.7,
+                "komei": 0,
+                "kyosan": 1.6,
+                "nhk": 1.3,
+                "none": 40.3,
+                "not-sure": 15.0,
+                "others": 0.3,
+                "reiwa": 1.6,
+                "rikken-minshu": 5.1,
+                "shakai-minshu": 0
+            },
+            "responses": 313,
+            "subjects": null,
+            "year": 2022
+        },
+        {
+            "method": "online",
+            "rate": {
+                "ishin": 1.7,
+                "jimin": 20.5,
+                "kokumin-minshu": 0.9,
+                "komei": 0.2,
+                "kyosan": 0.9,
+                "nhk": 0.6,
+                "none": 56.9,
+                "not-sure": 12.6,
+                "others": 0.4,
+                "reiwa": 0.4,
+                "rikken-minshu": 4.6,
+                "shakai-minshu": 0.4
+            },
+            "responses": 541,
+            "subjects": null,
+            "year": 2021
+        },
+        {
+            "method": "online",
+            "rate": {
+                "ishin": 3.8,
+                "jimin": 24.6,
+                "kokumin-minshu-2018": 1.2,
+                "komei": 0.6,
+                "kyosan": 1.6,
+                "nhk": 1.4,
+                "none": 47.9,
+                "not-sure": 9.3,
+                "others": 0.1,
+                "reiwa": 2.1,
+                "rikken-minshu-2017": 7.1,
+                "shakai-minshu": 0.4
+            },
+            "responses": 773,
+            "subjects": null,
+            "year": 2020
+        },
+        {
+            "count": {
+                "ishin": 27,
+                "jimin": 590,
+                "jiyu": 8,
+                "kibou": 3,
+                "kokumin-minshu-2018": 9,
+                "komei": 15,
+                "kyosan": 32,
+                "none": 1167,
+                "not-sure": 829,
+                "others": 18,
+                "rikken-minshu-2017": 114,
+                "shakai-minshu": 10
+            },
+            "method": "onsite",
+            "rate": {
+                "ishin": 0.9,
+                "jimin": 20.5,
+                "jiyu": 0.3,
+                "kibou": 0.1,
+                "kokumin-minshu-2018": 0.3,
+                "komei": 0.5,
+                "kyosan": 1.1,
+                "none": 40.6,
+                "not-sure": 28.8,
+                "others": 0.6,
+                "rikken-minshu-2017": 4,
+                "shakai-minshu": 0.3
+            },
+            "responses": 2875,
+            "subjects": 3125,
+            "year": 2019
+        },
+        {
+            "method": "onsite",
+            "rate": {
+                "ishin": 0.7,
+                "jimin": 30.1,
+                "jiyu": 0.1,
+                "kibou": 0.2,
+                "komei": 0.6,
+                "kyosan": 1.1,
+                "none": 41.0,
+                "not-sure": 15.0,
+                "others": 0.5,
+                "rikken-minshu-2017": 9.5,
+                "shakai-minshu": 0.1
+            },
+            "responses": 2866,
+            "subjects": 3132,
+            "year": 2018
+        },
+        {
+            "method": "onsite",
+            "rate": {
+                "ishin": 1.5,
+                "jimin": 36.0,
+                "komei": 0.7,
+                "kyosan": 2.0,
+                "minshin": 3.4,
+                "none": 38.9,
+                "not-sure": 14.8,
+                "others": 0.8,
+                "shakai-minshu": 0.3
+            },
+            "responses": 2946,
+            "subjects": 3120,
+            "year": 2017
+        }
+    ]
+}

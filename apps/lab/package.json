@@ -1,0 +1,13 @@
+{
+    "description": "hideo54 Lab",
+    "homepage": "https://lab.hideo54.com",
+    "name": "lab",
+    "private": true,
+    "scripts": {
+        "build": "pnpm typecheck && react-router build",
+        "develop": "react-router dev",
+        "start": "vite preview",
+        "typecheck": "react-router typegen && tsc --noEmit"
+    },
+    "type": "module"
+}
