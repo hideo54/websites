@@ -1,0 +1,17 @@
+{
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "assets": {
+        "directory": "./build/client",
+        "html_handling": "drop-trailing-slash",
+        "not_found_handling": "404-page"
+    },
+    "compatibility_date": "2026-10-01",
+    "name": "lab-hideo54-com",
+    "routes": [
+        {
+            "custom_domain": true,
+            "pattern": "lab.hideo54.com"
+        }
+    ],
+    "send_metrics": false
+}
