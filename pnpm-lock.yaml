@@ -277,8 +277,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0
       airport-data-js:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.2
+        version: 4.1.2
       concurrently:
         specifier: ^10.0.7
         version: 10.0.7
@@ -2039,8 +2039,8 @@ packages:
     resolution: {integrity: sha512-kja8j7PjmncONqaTsB8fQ+wE2mSU2DJ9D4XKoJ5PFWIdRMa6SLSN1ff4mOr4jCbfRSsxR4keIiySJU0N9T5hIQ==}
     engines: {node: '>= 8.0.0'}
 
-  airport-data-js@4.1.1:
-    resolution: {integrity: sha512-0/HA3dZivkXqIF+yCEALmtmlAl7YbP9orgyRsXxdIBUJzbW7R0qGBi57jHICBmiNSB1GyEk1KcWfW/IrnjFokA==}
+  airport-data-js@4.1.2:
+    resolution: {integrity: sha512-+grjiPNIUSRqGYwbVkcY95vE4r5Zqbzmc9ppSJC/wknCw50HG/lvvheZ8fZsYZEtoiohtZkbA5vzkYsuCOhCFw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   ansi-regex@5.0.1:
@@ -6183,7 +6183,7 @@ snapshots:
     dependencies:
       humanize-ms: 1.2.1
 
-  airport-data-js@4.1.1: {}
+  airport-data-js@4.1.2: {}
 
   ansi-regex@5.0.1:
     optional: true
