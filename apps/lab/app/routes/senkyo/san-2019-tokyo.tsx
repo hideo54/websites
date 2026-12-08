@@ -1,3 +1,4 @@
+import { Slider } from '@base-ui/react/slider';
 import { IconAnchor } from '@hideo54/ui/components/iconTools';
 import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { FaWikipediaW } from 'react-icons/fa';
@@ -110,6 +111,8 @@ const jetColor = (v: number) => {
         .join('')}`;
 };
 
+const jetGradient = `linear-gradient(to right, ${[0, 0.2, 0.4, 0.6, 0.8, 1].map(jetColor).join(', ')})`;
+
 const App = () => {
     const [party, setParty] = useState(parties[0]);
     const [min, setMin] = useState(0);
@@ -168,7 +171,7 @@ const App = () => {
             </h1>
             <div className='my-6 flex flex-col gap-4'>
                 <select
-                    className='select'
+                    className='select mx-auto'
                     onChange={e => setParty(e.target.value)}
                     value={party}
                 >
@@ -179,43 +182,37 @@ const App = () => {
                     ))}
                 </select>
                 <div>
-                    <div className='mb-1'>
-                        比例代表の得票率の表示範囲: {min}% – {max}%
-                    </div>
-                    <div
-                        className='mb-2 h-2 rounded'
-                        style={{
-                            background: `linear-gradient(to right, ${[0, 0.2, 0.4, 0.6, 0.8, 1].map(jetColor).join(', ')})`,
+                    <Slider.Root
+                        max={50}
+                        min={0}
+                        minStepsBetweenValues={1}
+                        onValueChange={([newMin, newMax]) => {
+                            setMin(newMin);
+                            setMax(newMax);
                         }}
-                    />
-                    <div className='flex gap-4'>
-                        <input
-                            aria-label='下限'
-                            className='range range-xs flex-1'
-                            max={49}
-                            min={0}
-                            onChange={e =>
-                                setMin(
-                                    Math.min(Number(e.target.value), max - 1),
-                                )
-                            }
-                            type='range'
-                            value={min}
-                        />
-                        <input
-                            aria-label='上限'
-                            className='range range-xs flex-1'
-                            max={50}
-                            min={1}
-                            onChange={e =>
-                                setMax(
-                                    Math.max(Number(e.target.value), min + 1),
-                                )
-                            }
-                            type='range'
-                            value={max}
-                        />
-                    </div>
+                        value={[min, max]}
+                    >
+                        <Slider.Control className='flex w-full touch-none items-center pt-6 pb-2'>
+                            <Slider.Track className='bg-base-300 h-1 w-full rounded'>
+                                <Slider.Indicator
+                                    className='rounded'
+                                    style={{ background: jetGradient }}
+                                />
+                                {['下限', '上限'].map((label, i) => (
+                                    <Slider.Thumb
+                                        className='bg-base-100 ring-primary focus-visible:outline-primary size-4 rounded-full shadow ring-2 focus-visible:outline-2 focus-visible:outline-offset-2'
+                                        getAriaLabel={() => label}
+                                        index={i}
+                                        key={label}
+                                    >
+                                        <span className='absolute bottom-full left-1/2 mb-1 -translate-x-1/2 tabular-nums'>
+                                            {[min, max][i]}%
+                                        </span>
+                                    </Slider.Thumb>
+                                ))}
+                            </Slider.Track>
+                        </Slider.Control>
+                    </Slider.Root>
                 </div>
                 <label className='label'>
                     <input
