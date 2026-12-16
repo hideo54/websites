@@ -42,7 +42,7 @@
         "remark-mdx-frontmatter": "^6.0.0",
         "svgo": "^4.1.0",
         "tailwindcss": "^4.3.5",
-        "tsx": "^4.23.15",
+        "tsx": "^4.23.16",
         "typescript": "7.0.2",
         "undici": "^8.14.1",
         "vite": "^8.4.2",
