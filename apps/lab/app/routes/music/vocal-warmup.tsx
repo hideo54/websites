@@ -87,7 +87,7 @@ const App = () => {
     const [rounds, setRounds] = useState(8);
     const [position, setPosition] = useState<Position>();
     const [progress, setProgress] = useState(0);
-    const oscillatorsRef = useRef<OscillatorNode[]>([]);
+    const stopSoundsRef = useRef<(() => void)[]>([]);
     const frameRef = useRef<number>(undefined);
 
     const startMidiNumber = noteToMidiNumber(noteName, octave);
@@ -96,8 +96,8 @@ const App = () => {
     const totalBeats = (rounds - 1) * beatsPerRound + phraseBeats;
 
     const stop = () => {
-        for (const oscillator of oscillatorsRef.current) oscillator.stop();
-        oscillatorsRef.current = [];
+        for (const stopSound of stopSoundsRef.current) stopSound();
+        stopSoundsRef.current = [];
         if (frameRef.current !== undefined)
             cancelAnimationFrame(frameRef.current);
         setPosition(undefined);
@@ -115,7 +115,7 @@ const App = () => {
             phrase.forEach(({ semitones }, index) => {
                 const time = roundStartTime + index * beat;
                 const isLast = index === phrase.length - 1;
-                oscillatorsRef.current.push(
+                stopSoundsRef.current.push(
                     playSound(
                         midiNumberToHz(startMidiNumber + round + semitones),
                         (isLast ? lastNoteBeats : 1) * beat * 0.95,
@@ -126,7 +126,7 @@ const App = () => {
             });
             if (round === rounds - 1) break;
             const cueTime = roundStartTime + phraseBeats * beat;
-            oscillatorsRef.current.push(
+            stopSoundsRef.current.push(
                 playSound(
                     midiNumberToHz(startMidiNumber + round + 1),
                     cueBeats * beat * 0.95,
