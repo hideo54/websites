@@ -43,13 +43,21 @@ export const getAudioContext = () => {
 const getMasterGain = (context: AudioContext) => {
     if (!masterGain) {
         masterGain = context.createGain();
-        masterGain.gain.value = 0.25;
-        masterGain.connect(context.destination);
+        masterGain.gain.value = 0.3;
+        const limiter = new DynamicsCompressorNode(context, {
+            attack: 0.003,
+            knee: 0,
+            ratio: 20,
+            release: 0.1,
+            threshold: -3,
+        });
+        masterGain.connect(limiter).connect(context.destination);
     }
     return masterGain;
 };
 
 const harmonicAmplitudes = [1, 0.5, 0.3, 0.2, 0.12, 0.08, 0.05, 0.03];
+const amplitudeSum = harmonicAmplitudes.reduce((a, b) => a + b);
 const inharmonicity = 0.0003;
 const attackSecond = 0.005;
 const releaseTimeConstant = 0.03;
@@ -72,7 +80,7 @@ export const playSound = (hz: number, second: number, delay = 0) => {
         const gainNode = context.createGain();
         gainNode.gain.setValueAtTime(0, startTime);
         gainNode.gain.linearRampToValueAtTime(
-            amplitude,
+            amplitude / amplitudeSum,
             startTime + attackSecond,
         );
         gainNode.gain.setTargetAtTime(
