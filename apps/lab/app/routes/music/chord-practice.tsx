@@ -37,10 +37,8 @@ const ToneButton = ({
     return (
         <button
             className={clsx(
-                'card card-border w-28 items-center p-4 transition',
-                isPlaying
-                    ? 'border-primary bg-primary text-primary-content'
-                    : 'hover:border-primary',
+                'btn rounded-box h-auto w-28 flex-col gap-1 p-4',
+                isPlaying ? 'btn-primary' : 'btn-outline border-base-300',
             )}
             onClick={() => {
                 playSound(midiNumberToHz(midiNumber), second);
@@ -50,10 +48,10 @@ const ToneButton = ({
             type='button'
         >
             <span className='font-bold'>{degree}度</span>
-            <span className='font-bold text-2xl'>
+            <span className='text-2xl font-bold'>
                 {midiNumberToNoteName(midiNumber)}
             </span>
-            <IoPlay size='2em' />
+            <IoPlay className={clsx(!isPlaying && 'text-primary')} size='2em' />
         </button>
     );
 };
@@ -81,7 +79,7 @@ const App = () => {
                 >
                     <IoRemoveCircle size='2.5em' />
                 </button>
-                <div className='w-24 text-center font-extrabold text-5xl'>
+                <div className='w-24 text-center text-5xl font-extrabold'>
                     {noteName}
                     {octave}
                 </div>
