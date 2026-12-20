@@ -103,7 +103,7 @@ const Stepper = ({
 const App = () => {
     const [noteName, setNoteName] = useState<NoteName>('D#');
     const [octave, setOctave] = useState(3);
-    const [rounds, setRounds] = useState(8);
+    const [rounds, setRounds] = useState(10);
     const [kana, setKana] = useState('まみむめも');
     const [position, setPosition] = useState<Position>();
     const [progress, setProgress] = useState(0);
@@ -122,6 +122,7 @@ const App = () => {
         if (frameRef.current !== undefined)
             cancelAnimationFrame(frameRef.current);
         setPosition(undefined);
+        setProgress(0);
     };
 
     useEffect(() => stop, []);
@@ -235,46 +236,44 @@ const App = () => {
                     {isPlaying ? '停止' : '再生'}
                 </button>
             </div>
-            {isPlaying && (
-                <div className='mx-auto mt-8 flex max-w-md flex-col items-center gap-2'>
-                    <progress
-                        className='progress progress-primary w-full [&::-moz-progress-bar]:transition-none [&::-webkit-progress-value]:transition-none'
-                        max={1}
-                        value={progress}
-                    />
-                    <div className='relative h-2 w-full'>
-                        {Array.from({ length: rounds + 1 }, (_, round) => (
-                            <span
-                                className={clsx(
-                                    'absolute h-full w-0.5 -translate-x-1/2',
-                                    round <= position.round
-                                        ? 'bg-primary'
-                                        : 'bg-base-300',
-                                )}
-                                key={round}
-                                style={{
-                                    left: `${(Math.min(round * beatsPerRound, totalBeats) / totalBeats) * 100}%`,
-                                }}
-                            />
-                        ))}
-                    </div>
-                    <span
-                        className={clsx(
-                            'badge badge-primary badge-lg mt-2',
-                            position.index !== cueIndex && 'invisible',
-                        )}
-                    >
-                        合図: {midiNumberToNoteName(currentRootMidiNumber + 1)}
-                    </span>
+            <div className='mx-auto mt-8 flex max-w-md flex-col items-center gap-2'>
+                <progress
+                    className='progress progress-primary w-full [&::-moz-progress-bar]:transition-none [&::-webkit-progress-value]:transition-none'
+                    max={1}
+                    value={progress}
+                />
+                <div className='relative h-2 w-full'>
+                    {Array.from({ length: rounds + 1 }, (_, round) => (
+                        <span
+                            className={clsx(
+                                'absolute h-full w-0.5 -translate-x-1/2',
+                                position && round <= position.round
+                                    ? 'bg-primary'
+                                    : 'bg-base-300',
+                            )}
+                            key={round}
+                            style={{
+                                left: `${(Math.min(round * beatsPerRound, totalBeats) / totalBeats) * 100}%`,
+                            }}
+                        />
+                    ))}
                 </div>
-            )}
+                <span
+                    className={clsx(
+                        'badge badge-primary badge-lg mt-2 font-bold',
+                        position?.index !== cueIndex && 'invisible',
+                    )}
+                >
+                    合図: {midiNumberToNoteName(currentRootMidiNumber + 1)}
+                </span>
+            </div>
             <div className='my-4 flex flex-wrap justify-center gap-2'>
                 {phrase.map((semitones, index) => (
                     <div
                         className={clsx(
-                            'card card-border w-16 items-center p-2 transition',
+                            'rounded-box flex w-16 flex-col items-center p-2 transition-colors',
                             position?.index === index &&
-                                'border-primary bg-primary text-primary-content',
+                                'bg-primary text-primary-content',
                         )}
                         key={index}
                     >
