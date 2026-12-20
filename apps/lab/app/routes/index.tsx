@@ -15,6 +15,11 @@ const tools = [
         title: '和音練習くん',
     },
     {
+        description: '発声練習の音階を、半音ずつ上げながら再生します。',
+        path: '/music/vocal-warmup',
+        title: '発声練習くん',
+    },
+    {
         description: 'マイクから入力された音の高さと音量を表示します。',
         path: '/music/pitch-test',
         title: 'Pitch Test',
@@ -57,7 +62,7 @@ const Tool = ({
     const isExternal = path.startsWith('https://');
     const content = (
         <section>
-            <h2 className='typography-h2 mt-0 text-primary'>
+            <h2 className='typography-h2 text-primary mt-0'>
                 <IconSpan
                     RightIcon={isExternal ? IoOpenOutline : IoChevronForward}
                 >
@@ -88,7 +93,7 @@ const Tool = ({
 const App = () => (
     <Layout showNavbar={false}>
         <header className='my-12 text-center'>
-            <IoFlask className='mx-auto text-primary' size={64} />
+            <IoFlask className='text-primary mx-auto' size={64} />
             <h1 className='typography-h1 mt-4'>hideo54 Lab</h1>
             <p className='typography-p'>
                 単独でリリースするほどでもない小さな制作物を公開しています。
