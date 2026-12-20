@@ -39,14 +39,16 @@ export const getAudioContext = () => {
     return audioContext;
 };
 
-export const playSound = (hz: number, second: number) => {
+export const playSound = (hz: number, second: number, delay = 0) => {
     const context = getAudioContext();
+    const startTime = context.currentTime + delay;
     const oscillator = context.createOscillator();
     oscillator.frequency.value = hz;
     const gainNode = context.createGain();
-    gainNode.gain.setValueAtTime(1, context.currentTime);
-    gainNode.gain.linearRampToValueAtTime(0, context.currentTime + second);
+    gainNode.gain.setValueAtTime(1, startTime);
+    gainNode.gain.linearRampToValueAtTime(0, startTime + second);
     oscillator.connect(gainNode).connect(context.destination);
-    oscillator.start();
-    oscillator.stop(context.currentTime + second);
+    oscillator.start(startTime);
+    oscillator.stop(startTime + second);
+    return oscillator;
 };

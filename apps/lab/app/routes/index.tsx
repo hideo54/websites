@@ -15,6 +15,12 @@ const tools = [
         title: '和音練習くん',
     },
     {
+        description:
+            '「まめまめまめまめま〜」の発声練習を、半音ずつ上げながら再生します。',
+        path: '/music/vocal-warmup',
+        title: '発声練習くん',
+    },
+    {
         description: 'マイクから入力された音の高さと音量を表示します。',
         path: '/music/pitch-test',
         title: 'Pitch Test',
