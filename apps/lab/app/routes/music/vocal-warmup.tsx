@@ -15,18 +15,37 @@ import {
 const minOctave = 2;
 const maxOctave = 5;
 
-const phrase = [
-    { lyric: 'ま', semitones: 0 },
-    { lyric: 'め', semitones: 2 },
-    { lyric: 'ま', semitones: 4 },
-    { lyric: 'め', semitones: 5 },
-    { lyric: 'ま', semitones: 7 },
-    { lyric: 'め', semitones: 5 },
-    { lyric: 'ま', semitones: 4 },
-    { lyric: 'め', semitones: 2 },
-    { lyric: 'ま〜', semitones: 0 },
+const phrase = [0, 2, 4, 5, 7, 5, 4, 2, 0];
+const topSemitones = Math.max(...phrase);
+
+type KanaRow = { label: string; kana: string };
+const kanaRowGroups: { name: string; rows: KanaRow[] }[] = [
+    { name: '母音', rows: [{ kana: 'あいうえお', label: '∅' }] },
+    {
+        name: '鼻音',
+        rows: [
+            { kana: 'まみむめも', label: 'M' },
+            { kana: 'なにぬねの', label: 'N' },
+        ],
+    },
+    {
+        name: '破裂音',
+        rows: [
+            { kana: 'かきくけこ', label: 'K' },
+            { kana: 'たちつてと', label: 'T' },
+        ],
+    },
 ];
-const topSemitones = Math.max(...phrase.map(({ semitones }) => semitones));
+
+const vowelIndices = [0, 3, 1, 2, 3, 4, 0, 4, 0];
+
+const toLyrics = (kana: string) =>
+    vowelIndices.map((vowelIndex, index) =>
+        index === vowelIndices.length - 1
+            ? `${kana[vowelIndex]}〜`
+            : kana[vowelIndex],
+    );
+
 const bpm = 160;
 const lastNoteBeats = 4;
 const cueBeats = 4;
@@ -85,6 +104,7 @@ const App = () => {
     const [noteName, setNoteName] = useState<NoteName>('D#');
     const [octave, setOctave] = useState(3);
     const [rounds, setRounds] = useState(8);
+    const [kana, setKana] = useState('まみむめも');
     const [position, setPosition] = useState<Position>();
     const [progress, setProgress] = useState(0);
     const stopSoundsRef = useRef<(() => void)[]>([]);
@@ -94,6 +114,7 @@ const App = () => {
     const isPlaying = position !== undefined;
     const currentRootMidiNumber = startMidiNumber + (position?.round ?? 0);
     const totalBeats = (rounds - 1) * beatsPerRound + phraseBeats;
+    const lyrics = toLyrics(kana);
 
     const stop = () => {
         for (const stopSound of stopSoundsRef.current) stopSound();
@@ -112,7 +133,7 @@ const App = () => {
         const schedule: (Position & { time: number })[] = [];
         for (let round = 0; round < rounds; round++) {
             const roundStartTime = startTime + round * beatsPerRound * beat;
-            phrase.forEach(({ semitones }, index) => {
+            phrase.forEach((semitones, index) => {
                 const time = roundStartTime + index * beat;
                 const isLast = index === phrase.length - 1;
                 stopSoundsRef.current.push(
@@ -154,12 +175,12 @@ const App = () => {
 
     return (
         <Layout
-            description='「まめまめまめまめま〜」の発声練習を、半音ずつ上げながら再生します。'
+            description='発声練習の音階を、半音ずつ上げながら再生します。'
             title='発声練習くん | hideo54 Lab'
         >
             <h1 className='typography-h1'>発声練習くん</h1>
             <p className='typography-p'>
-                「まめまめまめまめま〜」の発声練習を、半音ずつ上げながら再生します。
+                発声練習の音階を、半音ずつ上げながら再生します。
             </p>
             <div className='my-8 flex flex-wrap items-center justify-center gap-8'>
                 <Stepper
@@ -248,7 +269,7 @@ const App = () => {
                 </div>
             )}
             <div className='my-4 flex flex-wrap justify-center gap-2'>
-                {phrase.map(({ lyric, semitones }, index) => (
+                {phrase.map((semitones, index) => (
                     <div
                         className={clsx(
                             'card card-border w-16 items-center p-2 transition',
@@ -257,12 +278,40 @@ const App = () => {
                         )}
                         key={index}
                     >
-                        <span className='text-2xl font-bold'>{lyric}</span>
+                        <span className='text-2xl font-bold'>
+                            {lyrics[index]}
+                        </span>
                         <span>
                             {midiNumberToNoteName(
                                 currentRootMidiNumber + semitones,
                             )}
                         </span>
+                    </div>
+                ))}
+            </div>
+            <div className='mt-8 flex flex-wrap justify-center gap-8'>
+                {kanaRowGroups.map(({ name, rows }) => (
+                    <div
+                        className='flex flex-col items-center gap-2'
+                        key={name}
+                    >
+                        <span className='font-bold'>{name}</span>
+                        <div className='join'>
+                            {rows.map(row => (
+                                <button
+                                    className={clsx(
+                                        'btn btn-square btn-lg join-item text-xl',
+                                        row.kana === kana && 'btn-primary',
+                                    )}
+                                    disabled={isPlaying}
+                                    key={row.kana}
+                                    onClick={() => setKana(row.kana)}
+                                    type='button'
+                                >
+                                    {row.label}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 ))}
             </div>
