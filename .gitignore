@@ -42,3 +42,6 @@ tsconfig.tsbuildinfo
 .wrangler/
 .dev.vars*
 worker-configuration.d.ts
+
+# cf
+.cloudflare/
