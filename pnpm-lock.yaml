@@ -210,8 +210,8 @@ importers:
         specifier: ^5.12.1
         version: 5.12.1
       firebase-admin:
-        specifier: ^14.6.0
-        version: 14.6.0(supports-color@10.2.2)
+        specifier: ^14.7.0
+        version: 14.7.0(supports-color@10.2.2)
       i18n-iso-countries:
         specifier: ^7.13.0
         version: 7.14.0
@@ -2718,8 +2718,8 @@ packages:
     resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==}
     engines: {node: ^12.20 || >= 14.13}
 
-  firebase-admin@14.6.0:
-    resolution: {integrity: sha512-ebV0K7ElEqfFzFylxLKOmWSW+a6uf/pw2nFApMn0rBt3UepC2sQ+HK+WDkkHk78kW8p2gdTa8DtEWSNgHMGebQ==}
+  firebase-admin@14.7.0:
+    resolution: {integrity: sha512-DRBwkLPCNl+mTzRH+GDnifFbFCC55qK/zI3du+ysjRjxahGPFTokHUcsCk47yxwBct4H85WdF9DaNQMqYn75LQ==}
     engines: {node: '>=22'}
 
   float-tooltip@1.7.5:
@@ -7069,7 +7069,7 @@ snapshots:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
 
-  firebase-admin@14.6.0(supports-color@10.2.2):
+  firebase-admin@14.7.0(supports-color@10.2.2):
     dependencies:
       '@fastify/busboy': 3.2.6
       '@firebase/database-compat': 2.1.8
