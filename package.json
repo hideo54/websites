@@ -7,7 +7,7 @@
         "@use-gesture/react": "^10.3.1",
         "clsx": "^2.1.1",
         "dayjs": "^1.11.23",
-        "fast-xml-parser": "^5.12.1",
+        "fast-xml-parser": "^5.12.2",
         "firebase-admin": "^14.7.0",
         "i18n-iso-countries": "^7.13.0",
         "jp-local-gov": "^2.6.0",
